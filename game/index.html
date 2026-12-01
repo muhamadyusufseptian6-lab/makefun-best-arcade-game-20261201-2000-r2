@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERNFALL — Keeper of the Last Light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div class="hud-left">
+      <div class="hud-label">FLAMES</div>
+      <div id="hud-flames" class="hud-flames">●●●</div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-label">SCORE</div>
+      <div id="hud-score" class="hud-score">0000</div>
+      <div id="hud-best" class="hud-best">BEST 0</div>
+      <div id="hud-combo" class="hud-combo"></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-label">WAVE</div>
+      <div id="hud-wave" class="hud-wave">WAVE 1</div>
+      <div class="hud-label light-label">LIGHT <span id="hud-light-num">90s</span></div>
+      <div id="hud-light-bar" class="hud-light-bar"><div id="hud-light-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner"></div>
+
+  <div id="overlay-title" class="overlay show">
+    <h1>LANTERNFALL</h1>
+    <p class="tagline">Keeper of the Last Light</p>
+    <p class="story">The stars are falling and the lantern is dying. Catch the light
+      before the night takes the valley — <b>90 seconds of LIGHT</b>, and every
+      shard you catch buys one more.</p>
+    <ul class="rules">
+      <li><span class="dot gold"></span>Shard <b>10</b> — catch it in the lantern rim</li>
+      <li><span class="dot sun"></span>Sunshard <b>50</b> — only at the far edges, worth the run</li>
+      <li><span class="dot ember"></span>Ember — it burns a flame on touch. <b>SPACE</b> snuffs one near the rim: <b>+25</b>, <b>−5s LIGHT</b></li>
+      <li><span class="dot teal"></span>Combo to <b>×8</b> — miss a shard and the streak dies</li>
+      <li><span class="dot violet"></span>Wave rises every <b>15</b> catches — rain, drift, burst, ember wall</li>
+    </ul>
+    <button id="btn-start" class="btn">LIGHT THE LANTERN</button>
+    <p class="keys">← → or A D to move · mouse steers · SPACE snuff · H help · P pause · R restart · M sound</p>
+    <button id="btn-help" class="link">How to play</button>
+  </div>
+
+  <div id="overlay-help" class="overlay">
+    <h2>HOW TO PLAY</h2>
+    <p class="story">You are the Keeper. The lantern at the bottom of the valley is
+      the last light left, and it burns for <b>90 seconds</b>. Starlight falls
+      from the sky — catch it in the lantern rim and the flame lives a
+      little longer.</p>
+    <ul class="rules">
+      <li>Move with <b>← →</b>, <b>A / D</b>, or the <b>mouse</b>. The lantern answers in the same frame.</li>
+      <li><b>Shard +10</b>, times your combo (up to <b>×8</b>). A shard that hits the ground breaks the streak.</li>
+      <li><b>Sunshard +50</b> spawns only at the far left and right edges. The run out there is the risk.</li>
+      <li><b>Embers</b> burn a flame on touch — you carry <b>3 flames</b>. Press <b>SPACE</b> to snuff an ember near the rim: <b>+25</b> points, but it costs <b>5 seconds of LIGHT</b>.</li>
+      <li>Every <b>15 catches</b> the wave rises and the sky falls faster: rain, then drift, then bursts, then ember walls with a single gap.</li>
+      <li>The run ends when <b>LIGHT hits 0</b> or the <b>last flame burns out</b>. <b>R</b> restarts instantly.</li>
+    </ul>
+    <button id="btn-close-help" class="btn">BACK TO THE VALLEY</button>
+  </div>
+
+  <div id="overlay-over" class="overlay">
+    <h2 id="over-title">THE LIGHT IS GONE</h2>
+    <p class="tagline">FINAL SCORE</p>
+    <div id="over-score" class="over-score">0000</div>
+    <p id="over-detail" class="story"></p>
+    <button id="btn-restart" class="btn">LIGHT IT AGAIN — R</button>
+    <p class="keys">The valley remembers your best. One more run?</p>
+  </div>
+
+  <footer id="hint">← → / A D move · mouse steers · SPACE snuff ember (+25, −5s) · H help · P pause · R restart · M sound</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
